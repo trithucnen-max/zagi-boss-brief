@@ -1,0 +1,83 @@
+{
+  "id": "io.github.trithucnen-max.boss-brief",
+  "name": "Zagi Boss Brief",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minZagiVersion": "4.0.0",
+  "description": "Bản tin điều hành tự động lúc 08:00 sáng & 21:00 tối gửi 1 đích duy nhất: Top khách chờ phản hồi, Task ERP quá hạn/hôm nay, và tuỳ chọn gộp dữ liệu từ Group Guard, Follow-up Radar, Call Transcriber.",
+  "author": "Zagi Community",
+  "homepage": "https://github.com/trithucnen-max/zagi-boss-brief",
+  "icon": "icon.svg",
+  "runtime": "local",
+  "permissions": [
+    "ui:pages",
+    "storage",
+    "network",
+    "accounts:read",
+    "chat:read",
+    "chat:send",
+    "erp:read",
+    "workflow:nodes"
+  ],
+  "ui": {
+    "entry": "ui/page.html"
+  },
+  "backend": {
+    "entry": "backend/index.js"
+  },
+  "contributes": {
+    "pages": [
+      {
+        "id": "home",
+        "title": "Boss Brief",
+        "path": "ui/page.html"
+      }
+    ],
+    "workflowNodes": [
+      {
+        "type": "boss-brief.generate",
+        "label": "Tạo bản tin điều hành (Boss Brief)",
+        "group": "Boss Brief",
+        "description": "Tổng hợp khách đang chờ, Task ERP và dữ liệu tuỳ chọn từ plugin khác thành bản tin sáng/tối gọn gàng.",
+        "configSchema": {
+          "type": "object",
+          "properties": {
+            "slot": { "type": "string", "title": "Mẫu bản tin", "default": "morning", "enum": ["morning", "evening"] }
+          }
+        },
+        "outputs": [
+          { "name": "slot", "label": "Buổi (morning | evening)" },
+          { "name": "text", "label": "Nội dung bản tin" },
+          { "name": "unrepliedCount", "label": "Số khách đang chờ" },
+          { "name": "overdueTasks", "label": "Số task quá hạn" },
+          { "name": "dueTodayTasks", "label": "Số task đến hạn hôm nay" },
+          { "name": "doingTasks", "label": "Số task đang làm" }
+        ]
+      },
+      {
+        "type": "boss-brief.send",
+        "label": "Gửi bản tin điều hành",
+        "group": "Boss Brief",
+        "description": "Gửi bản tin điều hành tới đích đã cấu hình (hoặc accountId/threadId truyền vào).",
+        "configSchema": {
+          "type": "object",
+          "properties": {
+            "slot": { "type": "string", "title": "Mẫu bản tin", "default": "morning", "enum": ["morning", "evening"] },
+            "accountId": { "type": "string", "title": "Account ID (để trống = theo cấu hình)", "default": "" },
+            "threadId": { "type": "string", "title": "Thread ID (để trống = theo cấu hình)", "default": "" }
+          }
+        },
+        "outputs": [
+          { "name": "ok", "label": "Thành công" },
+          { "name": "sentAt", "label": "Thời điểm gửi" },
+          { "name": "targetThreadId", "label": "Đích nhận" }
+        ]
+      }
+    ],
+    "routes": [
+      { "method": "GET",  "path": "/status",   "scope": "any" },
+      { "method": "POST", "path": "/generate", "scope": "erp:read" },
+      { "method": "POST", "path": "/send",     "scope": "chat:send" }
+    ]
+  }
+}

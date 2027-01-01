@@ -1,0 +1,15 @@
+{
+  "name": "zagi-boss-brief",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zagi 4 executive brief plugin sending concise 08:00 morning and 21:00 evening digests.",
+  "license": "MIT",
+  "author": "Zagi Community",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "pack": "node scripts/pack.mjs"
+  }
+}
