@@ -1,5 +1,7 @@
 # Zagi Boss Brief
 
+> **Trạng thái: Beta** — Tính năng đang tiếp tục hoàn thiện. Mọi góp ý hoặc báo lỗi vui lòng gửi về email: **dinhthuyduong86@gmail.com**.
+
 Plugin **bản tin điều hành tự động lúc `08:00` sáng & `21:00` tối** gửi tới **1 đích nhận duy nhất** (Zalo, Telegram hoặc WhatsApp), gom gọn tình hình kinh doanh & vận hành trong ngày thành 1 tin nhắn dễ đọc trên điện thoại.
 
 - **Plugin ID:** `io.github.trithucnen-max.boss-brief`
